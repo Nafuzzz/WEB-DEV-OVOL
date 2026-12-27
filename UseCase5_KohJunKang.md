@@ -1,10 +1,10 @@
 # UC-05 (Jun Kang): Generate and manage the consolidated Excel workbook
 
-**Actor:** OVOL staff member, through automatic generation, Continue to Excel or Regenerate
+**Actor:** OVOL staff member, through automatic generation, Continue to Excel Regenerate or Recreate Workbook
 
 **Goal:** Produce one workbook for manual entry into Pronto, and manage saved workbooks.
 
-**Preconditions:** The checks in UC-04 have finished and at least one usable order exists.
+**Preconditions:** For Excel generation, the checks in UC-04 have finished and at least one usable order exists.
 
 **Main flow:**
 
@@ -19,13 +19,14 @@
 - 1b. Staff download a saved workbook again → they choose Download on its row. The system delivers the saved file without rerunning extraction or generation. If the download fails, staff can retry.
 - 1c. Staff rename a workbook → they choose Rename, enter a name and save. Its files, results and report stay linked. Cancel keeps the current name.
 - 1d. A workbook is Outdated because a file or result was replaced or deleted (UC-01, UC-02, UC-03) → staff choose Regenerate. The system first opens Extraction Progress and extracts the replaced files again (UC-02, UC-03), then runs steps 1 to 4 with the current results and updates the same workbook.
-- 1e. Staff delete a workbook → they choose Delete and confirm. The system removes the saved workbook and its report. The files stay in File History. Any copy already downloaded stays on the staff member's device. If staff cancel, nothing changes.
+- 1e. Staff delete a workbook → they choose Delete and confirm. The system removes the Excel file and report and hides the workbook from Workbooks. It marks the workbook as Deleted and retains its identity, name, uploaded files and saved extraction results in File History (UC-01). Any copy already downloaded stays on the staff member's device. If staff cancel, nothing changes.
+- 1f. Staff choose Recreate Workbook in File History → at least one source file must remain. The system reuses current results, extracts any replacements marked Not processed (UC-02 and UC-03) and runs the usual checks on the remaining files (UC-04). If checks allow generation, the system rebuilds the Excel file and report under the same workbook name and ID. Only after a successful save does the workbook return to Workbooks and lose the (Deleted) label in File History. If checks block generation or saving fails, the workbook stays Deleted and staff can retry.
 - 2a. Some files failed but others produced usable orders → the system includes the usable orders and lists the failed filenames among the issues.
 - 4a. Generation or saving fails → the system records the failure. Staff use Retry Excel generation in UC-04 without repeating extraction.
 
-**Postcondition:** The workbook is saved with the latest successful generation, or the failure is recorded so staff can retry. Workbooks shows any renames, regenerations and deletions.
+**Postcondition:** The workbook is saved with the latest successful generation, or the failure is recorded so staff can retry. Workbooks shows any renames and regenerations. Deleted workbooks reappear only after successful recreation.
 
-**CRUD:** Create: generate the workbook · Retrieve: Workbooks list and download · Update: rename or regenerate · Delete: delete the workbook
+**CRUD:** Create: generate the workbook · Retrieve: Workbooks list and download · Update: rename, regenerate or recreate · Delete: delete the workbook
 
 ---
 
