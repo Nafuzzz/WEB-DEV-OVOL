@@ -13,8 +13,8 @@
 1. The system reads each PDF, including the GeBIZ, Ariba/SAP and Coupa layouts.
 2. It captures the PO number, delivery address, contact name and number, delivery instructions, and each item's description, quantity, unit price and amount. For GeBIZ orders, it also captures the invoicing PO number and Sub-Business Unit.
 3. On the extraction Progress page the progress bar & counter updates as each file finishes.
-4. If no issues during extraction the system sends all extracted information to UC-05 (Jun Kang) to consolidate into a excel workbook
-5. The system saves the result against the source PDF and its excel workbook in file history (UC-01), and passes the results and any failures to UC-04 (Skyler).
+4. The system saves the extraction results against the source PDF and its associated workbook in File History (UC-01).
+5. The system passes the extracted information and any extraction failures to UC-04 (Skyler) for validation alongside the HTML extraction results. If no issues are detected, UC-04 automatically starts Excel generation (UC-05, Jun Kang).
 
 **Alternative flow:**
 
