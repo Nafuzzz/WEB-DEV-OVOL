@@ -123,8 +123,10 @@ Nafiz and Jayden share a results template and database tables. Each route checks
 |---|---|---|
 | GET | `/workbooks` | View and search workbook history. |
 | PATCH | `/workbooks/{w}` | Rename the workbook. |
-| DELETE | `/workbooks/{w}` | Mark the workbook deleted and remove its export and report. Keep its ID, source files and extraction results for recreation. |
-| POST | `/workbooks/{w}/excel` | Generate, regenerate or recreate the Excel file. |
+| DELETE | `/workbooks/{w}` | Confirm permanent deletion in the interface first. Return 204 after full removal, 409 while processing or 404 if missing. |
+| POST | `/workbooks/{w}/excel` | Generate or regenerate an existing workbook. |
+
+**Workbook deletion (UC-05).** After confirmation, permanently remove the workbook and all its app-stored source files, extraction results, orders, items, report, issues, Excel export and processing runs. Remove its entries from Workbooks and File History. Leave other workbooks, original documents on the user’s device and earlier downloads untouched. Display the name and upload count, warn that deletion cannot be undone and offer Cancel. Check for active processing again at confirmation. Use cascading foreign keys for dependent rows and explicitly remove stored uploads and exports. Old links return 404. A fresh upload creates a new workbook.
 | GET | `/workbooks/{w}/excel` | Download the same saved Excel file from either download screen. |
 
 ### Shared — Extraction progress
@@ -159,7 +161,7 @@ Nafiz and Jayden share a results template and database tables. Each route checks
 
 ## Jun Kang · UC-05
 
-> Help me review my OVOL feature in app/features/workbooks/ for the Week 13 Flask design lab. Use my approved UC-05 and wireframes as primary evidence. Treat the shared design as a draft. Trace workbook search, rename, generation, download, regeneration, deletion and recreation. Map WORKBOOK and EXCEL_FILE to inputs, report and processing runs. Check deleted versus outdated states, failed regeneration, retaining source files, and how both download buttons reach the same export. First list the inputs you can read, map each scenario to a screen and flag missing evidence. Ask me about unresolved decisions. Design only, no application code.
+> Help me review my OVOL feature in app/features/workbooks/ for the Week 13 Flask design lab. Use my approved UC-05 and wireframes as primary evidence. Treat the shared design as a draft. Trace workbook search, rename, generation, download, regeneration, and permanent deletion. Map WORKBOOK and EXCEL_FILE to inputs, report and processing runs. Check outdated exports, failed regeneration, cancellation, blocked deletion during processing, complete cleanup, and how both download buttons reach the same export. First list the inputs you can read, map each scenario to a screen and flag missing evidence. Ask me about unresolved decisions. Design only, no application code.
 
 ## A. Database schema
 
