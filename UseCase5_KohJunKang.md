@@ -88,7 +88,7 @@ Create three 1440 × 900 desktop frames that share one layout: "Workbook 12 / Ex
 
 ### S — Screen
 
-Create one 1440 × 900 frame named "Workbooks". Each upload creates one workbook; this page replaces the old Batch History and is where staff download a saved workbook, view its report, rename it or delete it.
+Create one 1440 × 900 frame named "Workbook". Each upload creates one workbook. On the Workbook page, staff can download a saved workbook, view its report, rename it or delete it.
 
 ### C — Constraints
 
