@@ -15,14 +15,15 @@ Main flow:
 Alternative flow:
 
 - 1a. Staff open File History to find an earlier file → they search by filename, or filter by file type, status or workbook. Each row shows the file's type, upload date, status and workbook. Staff can open the original file or its extraction result (UC-02, UC-03).
-- 1b. Staff replace a file → in File History they choose Replace on that file's row, select the new copy and click Upload. The system marks the file as Not processed, keeps it linked to the same workbook and marks that workbook as Outdated. Staff repeat this for each file they need to replace. The new files are extracted when staff regenerate the workbook (UC-05). If the new file is not PDF or HTML, the system asks for a supported file and the old file stays.
-- 1c. Staff delete a file → in File History they choose Delete. The system names the file and explains that its extraction result will also be removed and its workbook marked as Outdated. Staff confirm, or cancel to keep the file.
+- 1b. Staff replace a file → in File History they choose Replace on that file's row, select the new copy and click Upload. The system marks the file as Not processed, keeps it linked to the same workbook and marks the workbook as Outdated only if it is active. Staff repeat this for each file they need to replace. The new files are extracted when staff regenerate or recreate the workbook (UC-05). If the new file is not PDF or HTML, the system asks for a supported file and the old file stays.
+- 1c. Staff delete a file → in File History they choose Delete. The system names the file and explains that its extraction result will also be removed and its workbook marked as Outdated only if active. Staff confirm, or cancel to keep the file.
 - 1d. No files have been uploaded yet → File History shows an empty state with a link to Upload.
+- 1e. Staff open File History after deleting a workbook → each remaining file shows the workbook name followed by (Deleted), for example Workbook 12 (Deleted). Staff can open originals and saved results, replace files or delete individual files. Replacements show Not processed. Staff choose Recreate Workbook for the group to rebuild it from all remaining files (UC-05). This action is unavailable if no files remain.
 - 2a. Staff select an unsupported file type → the system names the file, explains that only PDF and HTML are supported and keeps the valid selections.
 - 2b. No files remain in the list → Extract stays unavailable until staff select a supported file.
 - 4a. A file fails to upload → the system names it and lets staff retry or remove it.
 
-Postcondition: Uploaded files are saved, listed in File History and linked to their workbook. Replaced or deleted files are shown there, and any affected workbook is marked as Outdated.
+Postcondition: Uploaded files are saved, listed in File History and linked to their workbook. Replaced or deleted files are shown there, and affected active workbooks become Outdated. Deleted workbooks stay Deleted until recreation succeeds.
 CRUD: Create: upload files · Retrieve: search File History · Update: replace a file · Delete: delete a file
 
 
