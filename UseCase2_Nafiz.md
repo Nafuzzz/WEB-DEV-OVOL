@@ -22,7 +22,7 @@
 - 2c. A file is unreadable or the layout cannot be processed → the system records the filename and the reason where known, and continues with the remaining files.
 - 4b. If there are issues in extraction as mentioned in 2b, 2c do not open excel generation (UC-05) automatically and instead open summary and issues page (UC-04) to allow user to consider whether to proceed.
 - 6a. Staff review a saved result → in File History (UC-01) they choose Open result on a PDF row. The PDF Extraction Result page shows the source filename, workbook, order details and item lines, with Missing values highlighted.
-- 6b. Staff delete a saved result → on the PDF Extraction Result page they choose Delete extraction result and confirm. The system removes the result and keeps the original file in File History (UC-01). If the workbook was deleted, it stays Deleted. If staff cancel, the result stays.
+- 6b. Staff delete a saved result → on the PDF Extraction Result page they choose Delete extraction result and confirm. The system removes the result, keeps the original file in File History (UC-01) and marks an active workbook as Outdated. If the workbook was deleted, it stays Deleted. If staff cancel, the result stays.
 - 6c. Staff replace a poor scan → they use Replace in File History (UC-01). When staff regenerate or recreate the workbook (UC-05), the system re-extracts the file and updates the same results page.
 
 **Postcondition:** Each PDF has a saved result or an identifiable failure, and staff can trace each item back to its PO, source file and excel workbook.
@@ -89,7 +89,7 @@ Use School-A.pdf from Workbook 12 as the example result.
 2. Order details. Use a separate card with labelled fields for PO number, delivery address, contact name, contact number and delivery instructions.
 3. Item lines. Use a table with Description, Quantity, Unit price and Amount columns. On item line 2, show “Missing” in the Quantity cell with an amber highlight. Keep the other extracted details visible.
 4. Invent data for Order Details and Item Lines.
-5. Delete confirmation. Configure the red button to open a confirmation dialog over this same screen. Use the title “Delete extraction result?” and the message “This removes the saved extraction result for School-A.pdf. The original PDF will remain available.” Include “Cancel” and a red “Delete extraction result” button. Cancel closes the dialog and keeps the result visible.
+5. Delete confirmation. Configure the red button to open a confirmation dialog over this same screen. Use the title “Delete extraction result?” and the message “This removes the saved extraction result for School-A.pdf. The original PDF will remain available. If the workbook is active, the system will mark it as Outdated.” Include “Cancel” and a red “Delete extraction result” button. Cancel closes the dialog and keeps the result visible.
 
 **CONSTRAINTS**
 
