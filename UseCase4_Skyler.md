@@ -18,7 +18,7 @@
 ### Alternative flow
 
 - **1a.** Staff reopen a saved report → in Workbooks they choose View report. Summary and Issues shows the saved extraction findings and the recorded Excel outcome. If Excel generation has not run yet, the Excel section shows it as pending.
-- **1b.** Staff delete a saved report → on the reopened report they choose Delete report and confirm. The system removes the report and the Workbooks row shows that no report is saved. The files, results and workbook stay. Processing the workbook again creates a new report.
+- **1b.** Staff delete a saved report → on the reopened report they choose Delete report and confirm. The system removes the report and the Workbooks row shows that no report is saved. The files, results and workbook stay. Processing the workbook again creates a new report. Deleting the whole workbook (UC-05) also removes its report and issues. Opening an old report link then shows an unavailable notice with no order details or downloads.
 - **3a.** No issues are detected → the system saves the report and starts UC-05 automatically. Staff first see the page at step 5.
 - **3b.** A file needs to be sent again → staff click Download report. The system downloads the report as a PDF listing each affected file and, where available, its PO number, item line and problem. Staff send it to the customer who issued the PO so they can send a clearer or corrected file, which staff then upload through Replace in File History (UC-01).
 - **4a.** Staff choose Retry affected files → the system returns to Extraction Progress, retries those files and refreshes the report. If all issues clear, Excel generation starts automatically.
