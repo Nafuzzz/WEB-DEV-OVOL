@@ -2,6 +2,22 @@
 
 These are suggested starting points prepared with ChatGPT. They are not records of completed Week 13 work. Adapt them to your own decisions. Keep earlier planning drafts dated separately. Never backdate a prompt or have AI invent student revisions, peer comments or approval.
 
+## Week 15 design review
+
+The review is worth **10% of your module grade**. The team shares 5% and your individual work accounts for the other 5%.
+
+| Deliverable | Assessment | Weightage | Already prepared | What you still need to do |
+|---|---|---:|---|---|
+| System architecture and technology stack | Group | 5% | The preliminary design review outlines the workflow and technology choices. | As a team, check the design against the Figma screens, explain why the tools fit the project and agree on the final diagram and write-up. |
+| Database schema | Individual | 2% | A draft shared database diagram and [table assignments](#database-design-responsibilities) cover nine tables. | Draw your feature’s relationships, define fields, types, keys and constraints, check second normal form (2NF) and show how the tables support your use case and screens. |
+| API interface design | Individual | 2% | The [API route reference](#api-route-reference) lists 26 proposed operations across the team. | Check your routes against each screen action. Specify what each request sends, what the app returns and how it handles errors. Include shared routes your feature uses. |
+| Folder structure and AI design process | Individual | 1% | This guide provides a documentation layout, role prompts and an evidence checklist. The design draft proposes shared app folders. | Draw your feature’s Flask folder tree and explain what each file does. Save your actual prompts, original AI drafts, changes and reasons, self-check and review notes. |
+| **Total** | | **10%** | | |
+
+**Start in Week 13.** Use your approved use case and wireframes with the [setup instructions](#before-you-start) and your role prompt below. Save your work in your own folder. Have two teammates review and annotate your designs, address their feedback and obtain the tutor’s Green Card before coding.
+
+Source: *Project Guidebook DIT_CIP_2_5.pdf*, pages 6–7 and 10–11.
+
 ## Team documentation structure
 
 Team members and AI assistants can use this proposed layout for design records. The paths are relative to the repository root. Create each file as you produce the work. These names are team suggestions. Follow any required tutor template.
