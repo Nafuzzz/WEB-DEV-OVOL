@@ -1,6 +1,6 @@
 # UC-05 (Jun Kang): Generate and manage the consolidated Excel workbook
 
-**Actor:** OVOL staff member, through automatic generation, Continue to Excel, Regenerate or Recreate Workbook
+**Actor:** OVOL staff member using automatic generation, Continue to Excel, Regenerate or Workbooks management
 
 **Goal:** Produce one workbook for manual entry into Pronto, and manage saved workbooks.
 
@@ -19,14 +19,14 @@
 - 1b. Staff download a saved workbook again → they choose Download on its row. The system delivers the saved file without rerunning extraction or generation. If the download fails, staff can retry.
 - 1c. Staff rename a workbook → they choose Rename, enter a name and save. Its files, results and report stay linked. Cancel keeps the current name.
 - 1d. A workbook is Outdated because a file or result was replaced or deleted (UC-01, UC-02, UC-03) → staff choose Regenerate. The system first opens Extraction Progress and extracts the replaced files again (UC-02, UC-03), then runs steps 1 to 4 with the current results and updates the same workbook.
-- 1e. Staff delete a workbook → they choose Delete and confirm. The system removes the Excel file and report and hides the workbook from Workbooks. It marks the workbook as Deleted and retains its identity, name, uploaded files and saved extraction results in File History (UC-01). Any copy already downloaded stays on the staff member's device. If staff cancel, nothing changes.
-- 1f. Staff choose Recreate Workbook in File History → at least one source file must remain. The system reuses current results, extracts any replacements marked Not processed (UC-02 and UC-03) and runs the usual checks on the remaining files (UC-04). If checks allow generation, the system rebuilds the Excel file and report under the same workbook name and ID. Only after a successful save does the workbook return to Workbooks and lose the (Deleted) label in File History. If checks block generation or saving fails, the workbook stays Deleted and staff can retry.
+- 1e. Staff choose Delete on a workbook. Show its name and upload count, explain the full scope and warn that deletion cannot be undone. Cancel leaves everything unchanged. After confirmation, permanently remove the workbook and all its app-stored source files, extraction results, orders, items, report, issues, Excel export and processing runs. Remove its entries from Workbooks and File History. Leave other workbooks, original documents on the user’s device and earlier downloads untouched.
+- 1f. If processing is in progress, block deletion and ask staff to wait. Check again at confirmation. If the workbook is already gone, refresh the list. To process those documents again, staff must upload them as a new workbook.
 - 2a. Some files failed but others produced usable orders → the system includes the usable orders and lists the failed filenames among the issues.
 - 4a. Generation or saving fails → the system records the failure. Staff use Retry Excel generation in UC-04 without repeating extraction.
 
-**Postcondition:** The workbook is saved with the latest successful generation, or the failure is recorded so staff can retry. Workbooks shows any renames and regenerations. Deleted workbooks reappear only after successful recreation.
+**Postcondition:** Workbooks reflects successful saves, renames and regenerations. A generation failure allows retry. After permanent deletion, old links cannot open the workbook, its files or report.
 
-**CRUD:** Create: generate the workbook · Retrieve: Workbooks list and download · Update: rename, regenerate or recreate · Delete: delete the workbook
+**CRUD:** Create: generate the workbook · Retrieve: Workbooks list and download · Update: rename or regenerate · Delete: delete the workbook
 
 ---
 
@@ -98,7 +98,7 @@ Create one 1440 × 900 frame named "Workbook". Each upload creates one workbook.
 
 3. Toolbar: a 360 × 40 px search field with placeholder "Search by workbook or file name" (it also finds a workbook by a filename inside it) and an "All statuses" dropdown (150 px).
 
-4. Table card (white, 1 px #E2E8F0 border, 12 px radius). Header row 44 px, #F8FAFC, 12 px Semi Bold #64748B labels: Workbook (170 px), Created (130 px), Files (90 px), POs (60 px), Status (220 px), Actions (remaining). Body rows 56 px with 1 px dividers: workbook name as a blue 14 px Medium link; Created 14 px #475569; Files as a blue link such as "3 files"; POs as a number; Status as a 7 px coloured dot plus 13 px Medium text (green #166534 "Ready · No issues" or amber #B45309 "Ready · 2 issues"); Actions = Secondary "Download", Secondary "View report", 13 px Medium #475569 "Rename" and 13 px Medium red "Delete".
+4. Table card (white, 1 px #E2E8F0 border, 12 px radius). Header row 44 px, #F8FAFC, 12 px Semi Bold #64748B labels: Workbook (170 px), Created (130 px), Files (90 px), POs (60 px), Status (220 px), Actions (remaining). Body rows 56 px with 1 px dividers: workbook name as a blue 14 px Medium link; Created 14 px #475569; Files as a blue link such as "3 files"; POs as a number; Status as a 7 px coloured dot plus 13 px Medium text (green #166534 "Ready · No issues" or amber #B45309 "Ready · 2 issues"); Actions = Secondary "Download", Secondary "View report", 13 px Medium #475569 "Rename" and 13 px Medium red "Delete". For Delete, show the confirmation from UC-05 step 1e. After success return to the refreshed list.
 
 5. Rows: Workbook 13, 10 Dec 2026, 3 files, 3, Ready · No issues · Workbook 12, 9 Dec 2026, 3 files, 2, Ready · 2 issues · Workbook 11, 2 Dec 2026, 3 files, 3 · Workbook 10, 28 Nov 2026, 4 files, 4 · Workbook 9, 25 Nov 2026, 2 files, 2 · Workbook 8, 21 Nov 2026, 5 files, 5 · Workbook 7, 18 Nov 2026, 3 files, 3 (all except Workbook 12 are Ready · No issues).
 
