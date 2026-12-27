@@ -22,8 +22,8 @@
 - 2c. A file is unreadable or the layout cannot be processed → the system records the filename and the reason where known, and continues with the remaining files.
 - 4b. If there are issues in extraction as mentioned in 2b, 2c do not open excel generation (UC-05) automatically and instead open summary and issues page (UC-04) to allow user to consider whether to proceed.
 - 6a. Staff review a saved result → in File History (UC-01) they choose Open result on a PDF row. The PDF Extraction Result page shows the source filename, workbook, order details and item lines, with Missing values highlighted.
-- 6b. Staff delete a saved result → on the PDF Extraction Result page they choose Delete extraction result and confirm. The system removes the result and keeps the original file in File History (UC-01).If staff cancel, the result stays.
-- 6c. Staff replace a poor scan → they use Replace in File History (UC-01). When staff regenerate the workbook (UC-05), the system re-extracts the file and updates the same results page.
+- 6b. Staff delete a saved result → on the PDF Extraction Result page they choose Delete extraction result and confirm. The system removes the result and keeps the original file in File History (UC-01). If the workbook was deleted, it stays Deleted. If staff cancel, the result stays.
+- 6c. Staff replace a poor scan → they use Replace in File History (UC-01). When staff regenerate or recreate the workbook (UC-05), the system re-extracts the file and updates the same results page.
 
 **Postcondition:** Each PDF has a saved result or an identifiable failure, and staff can trace each item back to its PO, source file and excel workbook.
 
