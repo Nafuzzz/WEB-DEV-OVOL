@@ -1,6 +1,6 @@
 # UC-05 (Jun Kang): Generate and manage the consolidated Excel workbook
 
-**Actor:** OVOL staff member, through automatic generation, Continue to Excel Regenerate or Recreate Workbook
+**Actor:** OVOL staff member, through automatic generation, Continue to Excel, Regenerate or Recreate Workbook
 
 **Goal:** Produce one workbook for manual entry into Pronto, and manage saved workbooks.
 
