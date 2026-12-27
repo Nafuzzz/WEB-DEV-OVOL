@@ -18,6 +18,20 @@ The review is worth **10% of your module grade**. The team shares 5% and your in
 
 Source: *Project Guidebook DIT_CIP_2_5.pdf*, pages 6–7 and 10–11.
 
+## What changed in the use cases
+
+Compare your earlier copy with the linked use case before starting your Week 13 design. The links open the current files.
+
+| Member and use case | What changed | Why it matters |
+|---|---|---|
+| [Si Kiat · UC-01](../../UseCase1_SiKiat.md) | File History now lists only remaining uploads. When staff delete a workbook, remove its files from the list, clear its filter and show the empty state if nothing remains. | Staff should never see links to removed files. Deleting one file still keeps the workbook and marks it Outdated. |
+| [Nafiz · UC-02](../../UseCase2_Nafiz.md) | Save PDF results first. Send results and failures to Skyler for checks alongside HTML results. Previously, a clean PDF could go straight to Excel. The delete confirmation now explains that removing a PDF result keeps the original PDF and marks the workbook Outdated. | A clean PDF cannot establish that every file passed. Checking both formats first prevents premature generation. The warning also tells staff when the saved export is stale. |
+| [Jayden · UC-03](../../UseCase3_JaydenLohJiahao.md) | No change to the HTML use case. Deleting only an HTML result already keeps the source and marks the workbook Outdated. Whole-workbook deletion under UC-05 removes both. | The PDF and HTML features now follow the same result deletion rule. Check both deletion paths when testing. |
+| [Skyler · UC-04](../../UseCase4_Skyler.md) | Added the outcome for an old report link after workbook deletion. Show an unavailable notice without order details or downloads. Deleting only the report still leaves the workbook, uploads and results intact. | Staff opening an old link should see that the report is gone and cannot download removed data. |
+| [Jun Kang · UC-05](../../UseCase5_KohJunKang.md) | Previously, uploads stayed in File History after workbook deletion. Now show the workbook name, upload count and permanent deletion warning. Offer Cancel and block deletion during processing. Validation and at least one usable order are required for generation only. The screen instructions also drop the old Batch History reference. | Removing the entire workbook avoids leftover uploads and a separate recovery workflow. Staff can still manage a workbook that has no usable orders. Blocking deletion protects work in progress. |
+
+**Team rule.** Regenerate an outdated workbook to update it. Confirming **Delete workbook** permanently removes the workbook, its uploaded copies, results, orders, items, report, issues, Excel export and processing history from the app. Other workbooks, originals on the user's device and previous downloads stay untouched. To process those files again, start a new upload.
+
 ## Team documentation structure
 
 Team members and AI assistants can use this proposed layout for design records. The paths are relative to the repository root. Create each file as you produce the work. These names are team suggestions. Follow any required tutor template.
