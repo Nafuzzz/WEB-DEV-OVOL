@@ -55,6 +55,70 @@ The team uses one shared database. Use this proposed allocation to decide which 
 
 In `03-Database-Schema.md` and `04-Individual-ERD.drawio`, include the links to other tables your feature depends on. Nafiz and Jayden share the same three extraction tables. Each should explain how their own input format (PDF or HTML) maps to those tables and how their feature handles extraction failures.
 
+## API route reference
+
+These proposed routes describe what each screen can ask Flask to do. Replace `{f}` with a file ID, `{w}` with a workbook ID and `{r}` with a processing run ID. In your own `05-API-Interface.md`, check each route against your screens and document inputs, responses and errors.
+
+### Si Kiat — File management
+
+| Method | URL | What it does |
+|---|---|---|
+| POST | `/uploads` | Upload multiple files with an optional workbook name. |
+| GET | `/files` | View and filter file history. |
+| GET | `/files/{f}/original` | Retrieve the original uploaded file. |
+| PUT | `/files/{f}` | Replace one file and increase its version. |
+| DELETE | `/files/{f}` | Delete the original file and its extraction result, orders and items. |
+
+### Nafiz — PDF extraction
+
+| Method | URL | What it does |
+|---|---|---|
+| POST | `/files/{f}/pdf-result` | Extract orders and items from the saved PDF file. |
+| GET | `/files/{f}/pdf-result` | View the extraction status, failure reason and extracted data. |
+| PUT | `/files/{f}/pdf-result` | Re-extract the current file version and update the result. |
+| DELETE | `/files/{f}/pdf-result` | Delete the result, orders and items. Keep the original file. |
+
+### Jayden — HTML extraction
+
+| Method | URL | What it does |
+|---|---|---|
+| POST | `/files/{f}/html-result` | Extract orders and items from the saved HTML file. |
+| GET | `/files/{f}/html-result` | View the extraction status, failure reason and extracted data. |
+| PUT | `/files/{f}/html-result` | Re-extract the current file version and update the result. |
+| DELETE | `/files/{f}/html-result` | Delete the result, orders and items. Keep the original file. |
+
+Nafiz and Jayden share a results template and database tables. Each route checks the file type before extraction.
+
+**Deletion example.** For PDF file 1, `DELETE /files/1` removes the original and its extracted data. `DELETE /files/1/pdf-result` keeps the PDF available for re-extraction. Either change makes an existing Excel export outdated.
+
+### Skyler — Summary and issue reporting
+
+| Method | URL | What it does |
+|---|---|---|
+| POST | `/workbooks/{w}/report` | Validate current results and generate a report. |
+| GET | `/workbooks/{w}/report` | View the summary and issues. |
+| PATCH | `/workbooks/{w}/report` | Update the Excel generation outcome. |
+| DELETE | `/workbooks/{w}/report` | Delete the report and issues. Keep the workbook and Excel file. |
+| GET | `/workbooks/{w}/report.pdf` | Download the report as a PDF. |
+
+### Jun Kang — Excel generation
+
+| Method | URL | What it does |
+|---|---|---|
+| GET | `/workbooks` | View and search workbook history. |
+| PATCH | `/workbooks/{w}` | Rename the workbook. |
+| DELETE | `/workbooks/{w}` | Mark the workbook deleted and remove its export and report. Keep its ID, source files and extraction results for recreation. |
+| POST | `/workbooks/{w}/excel` | Generate, regenerate or recreate the Excel file. |
+| GET | `/workbooks/{w}/excel` | Download the same saved Excel file from either download screen. |
+
+### Shared — Extraction progress
+
+| Method | URL | What it does |
+|---|---|---|
+| GET | `/runs/{r}` | Check the stage, attempted file count, total and next screen. |
+| POST | `/runs/{r}/next` | Process the next step and return updated progress. |
+| POST | `/workbooks/{w}/retry` | Retry only the affected files. |
+
 ## Before you start
 
 1. Bring your approved use case, approved screen images or wireframe with screen names, and the team's current design and Barker diagram. Include relevant shared screens. Remove client data and use fictional examples.
