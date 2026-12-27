@@ -40,6 +40,21 @@ docs/week-13/Nafiz/
 
 Keep team decisions in `docs/shared/`. Link to them from your own folder and explain how they apply to your feature. Preserve the original AI draft separately from your revisions. Include a written explanation of each diagram in the corresponding database Markdown file.
 
+## Database design responsibilities
+
+The team uses one shared database. Use this proposed allocation to decide which tables to explain in your individual schema and diagram.
+
+| Member | Primary tables |
+|---|---|
+| Si Kiat | `SOURCE_FILE` |
+| Nafiz | `EXTRACTION_RESULT`, `PURCHASE_ORDER`, `ORDER_ITEM` |
+| Jayden | `EXTRACTION_RESULT`, `PURCHASE_ORDER`, `ORDER_ITEM` |
+| Skyler | `REPORT`, `ISSUE` |
+| Jun Kang | `WORKBOOK`, `EXCEL_FILE` |
+| Shared | `PROCESSING_RUN` |
+
+In `03-Database-Schema.md` and `04-Individual-ERD.drawio`, include the links to other tables your feature depends on. Nafiz and Jayden share the same three extraction tables. Each should explain how their own input format (PDF or HTML) maps to those tables and how their feature handles extraction failures.
+
 ## Before you start
 
 1. Bring your approved use case, approved screen images or wireframe with screen names, and the team's current design and Barker diagram. Include relevant shared screens. Remove client data and use fictional examples.
