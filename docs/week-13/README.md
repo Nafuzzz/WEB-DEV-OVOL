@@ -2,6 +2,44 @@
 
 These are suggested starting points prepared with ChatGPT. They are not records of completed Week 13 work. Adapt them to your own decisions. Keep earlier planning drafts dated separately. Never backdate a prompt or have AI invent student revisions, peer comments or approval.
 
+## Team documentation structure
+
+Team members and AI assistants can use this proposed layout for design records. The paths are relative to the repository root. Create each file as you produce the work. These names are team suggestions. Follow any required tutor template.
+
+```text
+docs/
+├── shared/
+│   ├── System-Architecture.md
+│   ├── Technology-Stack.md
+│   ├── Shared-Database.md
+│   ├── Shared-ERD.drawio
+│   └── Project-Structure.md
+└── week-13/
+    ├── README.md
+    ├── Nafiz/
+    ├── Jayden/
+    ├── Si-Kiat/
+    ├── Skyler/
+    └── Jun-Kang/
+```
+
+Use the same nine filenames in each member's folder. For example, Nafiz's records go here.
+
+```text
+docs/week-13/Nafiz/
+├── 01-Prompts.md
+├── 02-AI-Generated-Draft.md
+├── 03-Database-Schema.md
+├── 04-Individual-ERD.drawio
+├── 05-API-Interface.md
+├── 06-Folder-Structure.md
+├── 07-Self-Check-and-Revisions.md
+├── 08-Peer-Reviews.md
+└── 09-Tutor-Approval.md
+```
+
+Keep team decisions in `docs/shared/`. Link to them from your own folder and explain how they apply to your feature. Preserve the original AI draft separately from your revisions. Include a written explanation of each diagram in the corresponding database Markdown file.
+
 ## Before you start
 
 1. Bring your approved use case, approved screen images or wireframe with screen names, and the team's current design and Barker diagram. Include relevant shared screens. Remove client data and use fictional examples.
@@ -42,7 +80,7 @@ These are suggested starting points prepared with ChatGPT. They are not records 
 
 ## Individual evidence record
 
-Suggested location: docs/week-13/your-name/design.md. Repeat the following for each artefact. Keep the actual AI draft alongside your revised version. Link shared documents at a specific revision when possible.
+Use the following checklist across files 01–09 in your own folder. Repeat the following for each artefact. Keep the actual AI draft alongside your revised version. Link shared documents at a specific revision when possible.
 
 | Record | Fill in yourself |
 |---|---|
