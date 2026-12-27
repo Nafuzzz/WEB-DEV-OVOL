@@ -15,8 +15,8 @@ Alternative flow:
 - 2a. A field or item value is missing → the system saves the available values and leaves the missing value blank.
 - 2b. The HTML is only an email notification or has no readable order details → the system names the file and explains that staff need the actual PO. Other files continue processing.
 - 4a. Staff review a saved result → in File History they choose Open result on an HTML row. The HTML Extraction Result page shows the source filename, workbook, order header and item lines.
-- 4b. Staff delete a saved result → on the HTML Extraction Result page they choose Delete extraction result and confirm. The system removes the result, keeps the original file in File History and marks an active workbook as Outdated. A deleted workbook stays Deleted. If staff cancel, the result stays.
-- 4c. Staff have a corrected HTML file → they use Replace in File History (UC-01). When staff regenerate or recreate the workbook (UC-05), the system re-extracts the file and updates the same result.
+- 4b. Staff delete a saved result → on the HTML Extraction Result page they choose Delete extraction result and confirm. The system removes the result, keeps the original file in File History and marks the workbook as Outdated. If staff cancel, the result stays.
+- 4c. Staff have a corrected HTML file → they use Replace in File History (UC-01). When staff regenerate the workbook (UC-05), the system re-extracts the file and updates the same result.
 
 Postcondition: Each attempted HTML file has a saved result or an identifiable failure, and its usable details can be combined with the PDF results.
 CRUD: Create: extract and save the result · Retrieve: open the HTML result · Update: re-extract after a replacement · Delete: delete the result
