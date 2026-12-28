@@ -17,6 +17,7 @@ Alternative flow:
 - 4a. Staff review a saved result → in File History they choose Open result on an HTML row. The HTML Extraction Result page shows the source filename, workbook, order header and item lines.
 - 4b. Staff delete a saved result → on the HTML Extraction Result page they choose Delete extraction result and confirm. The system removes the result, keeps the original file in File History and marks the workbook as Outdated. If staff cancel, the result stays.
 - 4c. Staff have a corrected HTML file → they use Replace in File History (UC-01). When staff regenerate the workbook (UC-05), the system re-extracts the file and updates the same result.
+- 4d. In File History choose Re-extract beside No result to process only the retained HTML file. Show Open result or Retry. Regenerate separately to update Excel. Use Order No. as the PO number, keeping Customer Ref and Invoice No. separate.
 
 Postcondition: Each attempted HTML file has a saved result or an identifiable failure, and its usable details can be combined with the PDF results.
 CRUD: Create: extract and save the result · Retrieve: open the HTML result · Update: re-extract after a replacement · Delete: delete the result
@@ -51,7 +52,7 @@ C — Constraints
 6. "Item lines" panel (same style) with "1 item line" on the right of its header. Columns: Description, Quantity, Unit price (right-aligned), Amount (right-aligned). One 64 px row: A4 coloured copier paper, 80 gsm (carton) | 5 | S$32.00 | S$160.00. Below the panel: "All fields in this order were extracted. No values are missing." 12 px #586474.
 7. All extracted values are read-only: no inputs, edit icons, or Save, Re-extract, Download Excel or Export to Pronto buttons.
 8. Hidden layer, delete confirmation: full-frame #101828 overlay at 42% with a centred white 560 × 256 px dialog (12 px radius). Title "Delete this extraction result?" 24 px Semi Bold; text "This removes the saved result for School-B.html. The original file stays in Workbook 12, and any saved workbook will be marked as outdated." 14 px #586474. Buttons: "Cancel" (white, 1 px #C7CFD9 border), which changes nothing, and "Delete extraction result" (#B42318).
-9. Hidden layer, result deleted: white 1120 × 200 px panel (8 px radius) with "Extraction result deleted" 24 px Semi Bold and "School-B.html is still in Workbook 12. To extract it again, open File History and select Replace on its row." 14 px #586474.
+9. Hidden layer, result deleted: white 1120 × 200 px panel (8 px radius) with "Extraction result deleted" 24 px Semi Bold and "School-B.html is still in Workbook 12. To extract it again, open File History and select Re-extract on its row." 14 px #586474.
 10. Prototype: "← Back to File History" opens "File History"; "Delete extraction result" shows the delete confirmation layer.
 
 
