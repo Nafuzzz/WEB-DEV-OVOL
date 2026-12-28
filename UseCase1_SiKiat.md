@@ -19,6 +19,7 @@ Alternative flow:
 - 1c. Staff delete a file → in File History they choose Delete. The system names the file and explains that its extraction result will also be removed and its workbook marked as Outdated. Staff confirm, or cancel to keep the file.
 - 1d. No files have been uploaded yet → File History shows an empty state with a link to Upload.
 - 1e. After staff delete a whole workbook (UC-05), File History no longer lists any of its files. Clear any filter for that workbook. If no files remain, show the empty state.
+- 1f. In File History, show No result followed by Extract for an unprocessed file, Retry for a failure or Re-extract for a deliberately deleted result, before Replace and Delete. Show Extracting… on that row only. Success offers Open result. Failure offers Retry. Keep the workbook Outdated until regeneration.
 - 2a. Staff select an unsupported file type → the system names the file, explains that only PDF and HTML are supported and keeps the valid selections.
 - 2b. No files remain in the list → Extract stays unavailable until staff select a supported file.
 - 4a. A file fails to upload → the system names it and lets staff retry or remove it.
