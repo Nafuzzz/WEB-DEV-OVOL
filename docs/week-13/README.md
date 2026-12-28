@@ -9,7 +9,7 @@ The review is worth **10% of your module grade**. The team shares 5% and your in
 | Deliverable | Assessment | Weightage | Already prepared | What you still need to do |
 |---|---|---:|---|---|
 | System architecture and technology stack | Group | 5% | The preliminary design review outlines the workflow and technology choices. | As a team, check the design against the Figma screens, explain why the tools fit the project and agree on the final diagram and write-up. |
-| Database schema | Individual | 2% | A draft shared database diagram and [table assignments](#database-design-responsibilities) cover nine tables. | Draw your feature’s relationships, define fields, types, keys and constraints, check second normal form (2NF) and show how the tables support your use case and screens. |
+| Database schema | Individual | 2% | A draft shared database diagram and [table assignments](#database-design-responsibilities) cover ten tables. | Draw your feature’s relationships, define fields, types, keys and constraints, check second normal form (2NF) and show how the tables support your use case and screens. |
 | API interface design | Individual | 2% | The [API route reference](#api-route-reference) lists 26 proposed operations across the team. | Check your routes against each screen action. Specify what each request sends, what the app returns and how it handles errors. Include shared routes your feature uses. |
 | Folder structure and AI design process | Individual | 1% | This guide provides a documentation layout, role prompts and an evidence checklist. The design draft proposes shared app folders. | Draw your feature’s Flask folder tree and explain what each file does. Save your actual prompts, original AI drafts, changes and reasons, self-check and review notes. |
 | **Total** | | **10%** | | |
@@ -26,7 +26,7 @@ Compare your earlier copy with the linked use case before starting your Week 13 
 |---|---|---|
 | [Si Kiat · UC-01](../../UseCase1_SiKiat.md) | File History now lists only remaining uploads. When staff delete a workbook, remove its files from the list, clear its filter and show the empty state if nothing remains. | Staff should never see links to removed files. Deleting one file still keeps the workbook and marks it Outdated. |
 | [Nafiz · UC-02](../../UseCase2_Nafiz.md) | Save PDF results first. Send results and failures to Skyler for checks alongside HTML results. Previously, a clean PDF could go straight to Excel. The delete confirmation now explains that removing a PDF result keeps the original PDF and marks the workbook Outdated. | A clean PDF cannot establish that every file passed. Checking both formats first prevents premature generation. The warning also tells staff when the saved export is stale. |
-| [Jayden · UC-03](../../UseCase3_JaydenLohJiahao.md) | No change to the HTML use case. Deleting only an HTML result already keeps the source and marks the workbook Outdated. Whole-workbook deletion under UC-05 removes both. | The PDF and HTML features now follow the same result deletion rule. Check both deletion paths when testing. |
+| [Jayden · UC-03](../../UseCase3_JaydenLohJiahao.md) | Use Order No. as the PO number. Re-extract a deleted result from File History. Deleting only an HTML result already keeps the source and marks the workbook Outdated. Whole-workbook deletion under UC-05 removes both. | The PDF and HTML features now follow the same result deletion rule. Check both deletion paths when testing. |
 | [Skyler · UC-04](../../UseCase4_Skyler.md) | Added the outcome for an old report link after workbook deletion. Show an unavailable notice without order details or downloads. Deleting only the report still leaves the workbook, uploads and results intact. | Staff opening an old link should see that the report is gone and cannot download removed data. |
 | [Jun Kang · UC-05](../../UseCase5_KohJunKang.md) | Previously, uploads stayed in File History after workbook deletion. Now show the workbook name, upload count and permanent deletion warning. Offer Cancel and block deletion during processing. Validation and at least one usable order are required for generation only. The screen instructions also drop the old Batch History reference. | Removing the entire workbook avoids leftover uploads and a separate recovery workflow. Staff can still manage a workbook that has no usable orders. Blocking deletion protects work in progress. |
 
@@ -81,9 +81,48 @@ The team uses one shared database. Use this proposed allocation to decide which 
 | Jayden | `EXTRACTION_RESULT`, `PURCHASE_ORDER`, `ORDER_ITEM` |
 | Skyler | `REPORT`, `ISSUE` |
 | Jun Kang | `WORKBOOK`, `EXCEL_FILE` |
-| Shared | `PROCESSING_RUN` |
+| Shared | `PROCESSING_RUN`, `PROCESSING_RUN_FILE` |
 
 In `03-Database-Schema.md` and `04-Individual-ERD.drawio`, include the links to other tables your feature depends on. Nafiz and Jayden share the same three extraction tables. Each should explain how their own input format (PDF or HTML) maps to those tables and how their feature handles extraction failures.
+
+## Purchase order field rules
+
+Use these fields for PDF and HTML extraction, validation and Excel output. Required means a missing value raises an issue. Keep missing values blank in Excel and use NULL in the database. Never replace them with zero.
+
+| Field | Required for | Data type |
+|---|---|---|
+| PO number | All | TEXT |
+| PO number for invoicing | GeBIZ only | TEXT |
+| Delivery address | All | TEXT |
+| Contact number | All | TEXT |
+| Point of contact | All | TEXT |
+| Item description | All | TEXT |
+| Quantity | All | INTEGER |
+| Unit price | All | Decimal, 2 decimal places |
+| Amount | All | Decimal, 2 decimal places |
+| Delivery instructions | All | TEXT |
+| Sub-Business Unit | GeBIZ only | TEXT |
+
+- **Mapping.** For HTML use **Order No.** as the PO number. Keep Customer Ref and Invoice No. separate. Preserve leading zeros, prefixes and suffixes. Check description, quantity, unit price and amount on each item.
+- **Numbers.** Accept 200.0000 as 200 and 3.1500 as 3.15. Flag fractional quantities and prices or amounts with non-zero digits beyond two decimal places for review. Do not silently round. Use exact decimal arithmetic and store valid money values as integer cents in SQLite. Show two decimal places in Excel.
+- **Complete.** All applicable fields are present and valid. If the entire run has no issues, generate Excel automatically.
+- **Incomplete but usable.** A PO number and at least one readable item description are present. If other values are missing or invalid, show the issues and let staff decide whether to continue with blanks.
+- **Unusable.** Without a PO number or any readable item description, exclude that order from the order rows and report the reason. Disable Continue to Excel if no usable orders remain.
+
+## File History and retry tracking
+
+| File status | Result | Action before Replace and Delete |
+|---|---|---|
+| Processed or Missing details | Open result | No extra action |
+| Result deleted | No result | Re-extract |
+| Could not extract | No result | Retry |
+| Not processed | No result | Extract |
+
+**One file.** Use the existing PDF or HTML result route. POST creates a missing result, including one deliberately deleted. PUT replaces an existing attempt. Show an inline spinner and Extracting… on that row, prevent duplicate actions and show Open result or Retry when finished. Keep the workbook and previous report Outdated until Regenerate runs validation and rebuilds the export. A row action never starts Excel.
+
+**Deliberate deletion.** Set SOURCE_FILE.result_deleted to true when staff remove just the result. Keep the source. Skip that file during automatic retries and regeneration and explain the exclusion. Clear the flag on replacement or when saving an explicit new attempt, including a failed one. A failed attempt offers Retry.
+
+**Run tracking.** PROCESSING_RUN_FILE links a run to each selected source. The pair (run_id, file_id) uniquely identifies a row. Record file_version and status (Pending, Processing, Completed or Failed). Include only files from the run's workbook. Save the result and final status together. Count Completed and Failed once each. Check the file version and workbook revision before saving. Resume from these rows after refresh. A single-file run has one row. Retry affected files creates a new run for affected files only, then validates all current results together.
 
 ## API route reference
 
