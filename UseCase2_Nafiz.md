@@ -24,6 +24,7 @@
 - 6a. Staff review a saved result → in File History (UC-01) they choose Open result on a PDF row. The PDF Extraction Result page shows the source filename, workbook, order details and item lines, with Missing values highlighted.
 - 6b. Staff delete a saved result → on the PDF Extraction Result page they choose Delete extraction result and confirm. The system removes the result, keeps the original file in File History (UC-01) and marks the workbook as Outdated. If staff cancel, the result stays.
 - 6c. Staff replace a poor scan → they use Replace in File History (UC-01). When staff regenerate the workbook (UC-05), the system re-extracts the file and updates the same results page.
+- 6d. For a deleted PDF result, choose Re-extract beside No result in File History. Process only that PDF. Show Open result or Retry on the same row. Regenerate separately to update Excel.
 
 **Postcondition:** Each PDF has a saved result or an identifiable failure, and staff can trace each item back to its PO, source file and excel workbook.
 
