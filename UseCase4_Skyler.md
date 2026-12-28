@@ -24,6 +24,7 @@
 - **4a.** Staff choose Retry affected files → the system returns to Extraction Progress, retries those files and refreshes the report. If all issues clear, Excel generation starts automatically.
 - **4b.** A value is missing in the original PO → the report names the field. Staff can continue with it blank, or replace the source file through File History (UC-01).
 - **4c.** No usable orders were extracted → Continue to Excel is unavailable. Staff can retry, or replace the affected files through File History (UC-01).
+- **4d.** Check the [shared field rules](docs/week-13/README.md#purchase-order-field-rules). A usable order needs a PO number and at least one readable item description. Flag other missing or invalid values for review. Exclude unusable orders and deliberately removed results with reasons. Recheck all current results after a group retry.
 - **5a.** Excel generation failed → the Excel section shows the failure. Staff click Retry Excel generation, which repeats UC-05 using the saved extraction results.
 - **6a.** The download fails → staff retry the download using the same saved workbook.
 
